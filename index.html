@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Item List</h1>
+    <ul id="items"></ul>
+    <input id="nameInput" type="text"/>
+    <button onclick="addItem()">Add Item</button>
+
+
+<script> 
+    const API = 'http://localhost:3000/items';
+    async function loadItems() {
+        const res = await fetch(API);
+        const items = await res.json();
+        document.getElementById('items').innerHTML = items.map(i => `<li>${i.id}. ${i.name}</li>`).join('');
+    }
+
+    async function addItem(){ 
+        const input = document.getElementById('nameInput'); 
+
+        console.log('input', input.value)
+
+        await fetch(API, { 
+            method: 'POST', 
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({name: input.value})
+        }); 
+        input.value = ''; 
+        loadItems();
+    }
+
+    loadItems();
+</script>
+</body>
+</html>
